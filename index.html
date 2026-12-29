@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOUTWISE | Combat Sports Predictions</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="#" class="logo">BOUT<span>WISE</span></a>
+  <nav>
+    <a href="#events">Fights</a>
+    <a href="#predictions">My Picks</a>
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#admin">Admin</a>
+  </nav>
+  <button id="profileButton" class="outline-button">MY PROFILE</button>
+</header>
+
+<main>
+
+<section class="hero">
+  <p class="eyebrow">THE ULTIMATE COMBAT SPORTS PREDICTION PLATFORM</p>
+  <h1>CALL THE FIGHT.<br><span>CLAIM THE CROWN.</span></h1>
+  <p>Predict the winner. Call the method. Own the leaderboard.</p>
+  <a href="#events" class="gold-button">MAKE YOUR PREDICTIONS</a>
+</section>
+
+<section class="stats-grid">
+  <article class="stat-card">
+    <span>YOUR POINTS</span>
+    <strong id="points">0</strong>
+  </article>
+  <article class="stat-card">
+    <span>YOUR RANK</span>
+    <strong id="rank">—</strong>
+  </article>
+  <article class="stat-card">
+    <span>TOTAL PICKS</span>
+    <strong id="pickCount">0</strong>
+  </article>
+  <article class="stat-card">
+    <span>WIN ACCURACY</span>
+    <strong id="accuracy">—</strong>
+  </article>
+</section>
+
+<section id="events" class="section">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">MAKE YOUR CALL</p>
+      <h2>UPCOMING MATCHUPS</h2>
+    </div>
+    <select id="filter">
+      <option>All</option>
+      <option>BJJ</option>
+      <option>Wrestling</option>
+      <option>Muay Thai</option>
+      <option>Sambo</option>
+      <option>Kickboxing</option>
+      <option>Boxing</option>
+    </select>
+  </div>
+  <div id="eventsList" class="events-grid"></div>
+</section>
+
+<section id="predictions" class="section">
+  <p class="eyebrow">YOUR FIGHT FORECASTS</p>
+  <h2>MY PREDICTIONS</h2>
+  <div id="myPicks" class="panel">
+    Your predictions will appear here.
+  </div>
+</section>
+
+<section id="leaderboard" class="section">
+  <p class="eyebrow">THE BEST OF THE BEST</p>
+  <h2>GLOBAL LEADERBOARD</h2>
+  <div id="ranking" class="panel">
+    Rankings will appear here.
+  </div>
+</section>
+
+<section id="admin" class="section">
+  <p class="eyebrow">PLATFORM MANAGEMENT</p>
+  <h2>ADMIN CONTROL CENTER</h2>
+
+  <div class="admin-grid">
+    <form id="addEvent" class="panel">
+      <h3>ADD A MATCHUP</h3>
+
+      <label>Sport</label>
+      <select name="sport" required>
+        <option>BJJ</option>
+        <option>Wrestling</option>
+        <option>Muay Thai</option>
+        <option>Sambo</option>
+        <option>Kickboxing</option>
+        <option>Boxing</option>
+        <option>Karate</option>
+      </select>
+
+      <label>Event name</label>
+      <input name="event" placeholder="Championship name" required>
+
+      <label>Competitor A</label>
+      <input name="a" placeholder="First competitor" required>
+
+      <label>Competitor B</label>
+      <input name="b" placeholder="Second competitor" required>
+
+      <label>Date</label>
+      <input name="date" type="datetime-local" required>
+
+      <label>Number of rounds</label>
+      <input name="rounds" type="number" min="1" max="15" value="3" required>
+
+      <button class="gold-button" type="submit">ADD MATCHUP</button>
+    </form>
+
+    <form id="resultForm" class="panel">
+      <h3>RECORD OFFICIAL RESULTS</h3>
+
+      <label>Matchup</label>
+      <select id="resultMatch" name="matchId"></select>
+
+      <label>Winner</label>
+      <select id="resultWinner" name="winner"></select>
+
+      <label>Method of victory</label>
+      <select name="method">
+        <option>Decision</option>
+        <option>Submission</option>
+        <option>KO</option>
+        <option>TKO</option>
+        <option>Points</option>
+        <option>Pin</option>
+        <option>Disqualification</option>
+        <option>Draw</option>
+      </select>
+
+      <label>Round</label>
+      <input name="round" type="number" min="1" value="1" required>
+
+      <button class="gold-button" type="submit">RECORD RESULT</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <a href="#" class="logo">BOUT<span>WISE</span></a>
+  <p>Predict with knowledge. Compete with honour.</p>
+  <p>© 2026 BOUTWISE. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<dialog id="pickDialog">
+  <form id="pickForm" class="dialog-content">
+    <button type="button" id="closePick" class="close-button">✕</button>
+    <p class="eyebrow">MAKE YOUR CALL</p>
+    <h2 id="pickTitle">YOUR PREDICTION</h2>
+
+    <input type="hidden" name="matchId">
+
+    <label>Your username</label>
+    <input id="username" name="username" maxlength="24" required>
+
+    <label>Predicted winner</label>
+    <select id="winner" name="winner" required></select>
+
+    <label>Method of victory</label>
+    <select name="method" required>
+      <option>Decision</option>
+      <option>Submission</option>
+      <option>KO</option>
+      <option>TKO</option>
+      <option>Points</option>
+      <option>Pin</option>
+      <option>Disqualification</option>
+      <option>Draw</option>
+    </select>
+
+    <label>Predicted round</label>
+    <select id="round" name="round" required></select>
+
+    <p class="scoring-note">
+      10 points for winner<br>
+      5 points for method<br>
+      5 points for round
+    </p>
+
+    <button class="gold-button" type="submit">SUBMIT PREDICTION</button>
+  </form>
+</dialog>
+
+<dialog id="profileDialog">
+  <form id="profileForm" class="dialog-content">
+    <button type="button" id="closeProfile" class="close-button">✕</button>
+    <p class="eyebrow">YOUR ACCOUNT</p>
+    <h2>EDIT PROFILE</h2>
+    <label>Username</label>
+    <input id="profileName" maxlength="24" required>
+    <button class="gold-button" type="submit">SAVE PROFILE</button>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
